@@ -5,6 +5,7 @@
 	"mixins": [
 		"AbstractArrowMixin",
 		"EntityMixin",
+		"FishingHookMixin",
 		"InventoryMenuMixin",
 		"LivingEntityMixin",
 		"PlayerMixin",
@@ -15,6 +16,7 @@
 		"ThrownTridentMixin"
 	],
 	"client": [
+		"client.FishingHookRendererMixin",
 		"client.AbstractContainerScreenAccessor",
 		"client.AvatarRendererMixin",
 		"client.CreativeModeInventoryScreenMixin",

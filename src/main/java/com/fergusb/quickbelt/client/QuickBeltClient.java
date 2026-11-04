@@ -23,6 +23,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -84,7 +85,7 @@ public class QuickBeltClient implements ClientModInitializer {
 		// Holding key repeats use
 		if (repeatDelay == 0 && BeltUse.holder(player).quickbelt$getActiveSlot() < 0) {
 			for (int i = 0; i < KEYS.length; i++) {
-				if (KEYS[i].isDown()) {
+				if (KEYS[i].isDown() && !BeltUse.holder(player).quickbelt$getBelt().getItem(i).is(Items.FISHING_ROD)) {
 					tryUse(minecraft, player, i);
 					break;
 				}
