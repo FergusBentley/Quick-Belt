@@ -1,0 +1,32 @@
+{
+	"required": true,
+	"package": "com.fergusb.quickbelt.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractArrowMixin",
+		"EntityMixin",
+		"InventoryMenuMixin",
+		"LivingEntityMixin",
+		"PlayerMixin",
+		"ServerGamePacketListenerImplMixin",
+		"ServerLevelMixin",
+		"ServerPlayerGameModeMixin",
+		"ServerPlayerMixin",
+		"ThrownTridentMixin"
+	],
+	"client": [
+		"client.AbstractContainerScreenAccessor",
+		"client.AvatarRendererMixin",
+		"client.CreativeModeInventoryScreenMixin",
+		"client.HudMixin",
+		"client.InventoryScreenMixin",
+		"client.MinecraftMixin",
+		"client.OptionsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

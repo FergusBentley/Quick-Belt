@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "quickbelt",
+	"version": "${version}",
+	"name": "QuickBelt",
+	"description": "Adds two belt slots to your inventory that allow you to use items and place blocks without putting them in your hand.",
+	"authors": [
+		"Fergus Bentley"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/quick-belt",
+		"issues": "https://github.com/FergusBentley/Minecraft-Tracker/issues"
+	},
+	"license": "CC-BY-4.0",
+	"icon": "assets/quickbelt/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.fergusb.quickbelt.QuickBelt"
+		],
+		"client": [
+			"com.fergusb.quickbelt.client.QuickBeltClient"
+		],
+		"fabric-datagen": [
+			"com.fergusb.quickbelt.QuickBeltDataGenerator"
+		]
+	},
+	"mixins": [
+		"quickbelt.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
