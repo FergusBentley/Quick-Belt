@@ -6,6 +6,7 @@ import com.fergusb.quickbelt.belt.BeltUse;
 import com.fergusb.quickbelt.network.BeltVisualPayload;
 import com.fergusb.quickbelt.network.UseBeltSlotPayload;
 import com.mojang.blaze3d.platform.InputConstants;
+import java.util.Arrays;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -35,6 +36,7 @@ public class QuickBeltClient implements ClientModInitializer {
 
 	private static final int REPEAT_DELAY = 4;
 	private static int repeatDelay;
+	private static final boolean[] wasDown = new boolean[QuickBelt.BELT_SIZE]; // Key was pressed last tick
 
 	@Override
 	public void onInitializeClient() {
@@ -68,6 +70,7 @@ public class QuickBeltClient implements ClientModInitializer {
 		LocalPlayer player = minecraft.player;
 		if (player == null) {
 			repeatDelay = 0;
+			Arrays.fill(wasDown, false);
 			return;
 		}
 
@@ -77,7 +80,11 @@ public class QuickBeltClient implements ClientModInitializer {
 		}
 
 		for (int i = 0; i < KEYS.length; i++) {
+			boolean freshPress = false;
 			while (KEYS[i].consumeClick()) {
+				freshPress |= !wasDown[i];
+			}
+			if (freshPress) {
 				tryUse(minecraft, player, i);
 			}
 		}
@@ -90,6 +97,9 @@ public class QuickBeltClient implements ClientModInitializer {
 					break;
 				}
 			}
+		}
+		for (int i = 0; i < KEYS.length; i++) {
+			wasDown[i] = KEYS[i].isDown();
 		}
 	}
 
