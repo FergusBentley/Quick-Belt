@@ -8,7 +8,7 @@ public class BeltSlot extends Slot {
 	public static final Identifier EMPTY_ICON = QuickBelt.id("container/slot/belt");
 
 	public BeltSlot(BeltContainer belt, int index, int x, int y) {
-		super(belt, index, x, y);
+		super(belt, index, x, y, Slot.Section.EQUIPMENT);
 	}
 
 	@Override

@@ -3,11 +3,10 @@ package com.fergusb.quickbelt.client;
 import com.fergusb.quickbelt.belt.BeltHolder;
 import com.fergusb.quickbelt.belt.BeltUse;
 import net.minecraft.client.AttackIndicatorStatus;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +20,7 @@ public final class BeltHud {
 	private BeltHud() {
 	}
 
-	public static void extract(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public static void extract(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		LocalPlayer player = minecraft.player;
 		if (player == null || player.isSpectator() || minecraft.gui.hud.isHidden()) {
@@ -59,8 +58,8 @@ public final class BeltHud {
 			}
 			int runX = x + start * SLOT_SPACING;
 			int runWidth = (i - start) * SLOT_SPACING + 1; // left border + slots
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SPRITE, 182, 22, 0, 0, runX, y, runWidth, BAR_HEIGHT);
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SPRITE, 182, 22, 181, 0, runX + runWidth, y, 1, BAR_HEIGHT);
+			graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SPRITE, 182, 22, 0, 0, runX, y, runWidth, BAR_HEIGHT);
+			graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SPRITE, 182, 22, 181, 0, runX + runWidth, y, 1, BAR_HEIGHT);
 		}
 
 		for (int slot = 0; slot < size; slot++) {
@@ -69,7 +68,7 @@ public final class BeltHud {
 			}
 			int slotX = x + slot * SLOT_SPACING;
 			if (slot == active) {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SELECTION_SPRITE, slotX - 1, y - 1, 24, 23);
+				graphics.blitSprite(GuiPipeline.TEXTURED, SELECTION_SPRITE, slotX - 1, y - 1, 24, 23);
 			}
 			graphics.item(player, stacks[slot], slotX + 3, y + 3, 1000 + slot);
 			graphics.itemDecorations(minecraft.font, stacks[slot], slotX + 3, y + 3);

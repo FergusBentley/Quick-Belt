@@ -14,20 +14,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(CreativeModeInventoryScreen.class)
 public abstract class CreativeModeInventoryScreenMixin {
-	@ModifyArg(method = "selectTab", at = @At(value = "INVOKE",
+	@ModifyArg(method = "showTab", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper;<init>(Lnet/minecraft/world/inventory/Slot;III)V"), index = 2)
 	private int quickbelt$beltSlotX(Slot target, int index, int x, int y) {
 		return target.container instanceof BeltContainer ? BeltSlots.CREATIVE_X[target.getContainerSlot()] : x;
 	}
 
-	@ModifyArg(method = "selectTab", at = @At(value = "INVOKE",
+	@ModifyArg(method = "showTab", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper;<init>(Lnet/minecraft/world/inventory/Slot;III)V"), index = 3)
 	private int quickbelt$beltSlotY(Slot target, int index, int x, int y) {
 		return target.container instanceof BeltContainer ? BeltSlots.CREATIVE_Y : y;
 	}
 
 	@Inject(method = "extractBackground", at = @At("TAIL"))
-	private void quickbelt$drawBeltSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void quickbelt$drawBeltSlots(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (((CreativeModeInventoryScreen) (Object) this).isInventoryOpen()) {
 			AbstractContainerScreenAccessor screen = (AbstractContainerScreenAccessor) this;
 			BeltSlotBackgrounds.draw(graphics, screen.quickbelt$getLeftPos(), screen.quickbelt$getTopPos(),

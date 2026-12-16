@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin {
 	@Inject(method = "extractBackground", at = @At("TAIL"))
-	private void quickbelt$drawBeltSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void quickbelt$drawBeltSlots(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		AbstractContainerScreenAccessor screen = (AbstractContainerScreenAccessor) this;
 		BeltSlotBackgrounds.draw(graphics, screen.quickbelt$getLeftPos(), screen.quickbelt$getTopPos(),
 				BeltSlots.SURVIVAL_X, BeltSlots.SURVIVAL_Y);

@@ -6,9 +6,11 @@ import com.fergusb.quickbelt.belt.BeltUse;
 import com.fergusb.quickbelt.network.BeltVisualPayload;
 import com.fergusb.quickbelt.network.UseBeltSlotPayload;
 import com.mojang.blaze3d.platform.InputConstants;
+import java.util.Arrays;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
@@ -35,15 +37,16 @@ public class QuickBeltClient implements ClientModInitializer {
 
 	private static final int REPEAT_DELAY = 4;
 	private static int repeatDelay;
+	private static final boolean[] wasDown = new boolean[QuickBelt.BELT_SIZE]; // Key was pressed last tick
 
 	@Override
 	public void onInitializeClient() {
 		QuickBeltConfig.load();
 		ClientLifecycleEvents.CLIENT_STARTED.register(QuickBeltConfig::onClientStarted);
 		KEYS[0] = KeyMappingHelper.registerKeyMapping(
-				new KeyMapping("key.quickbelt.slot_1", InputConstants.KEY_R, CATEGORY));
+				new KeyMapping("key.quickbelt.slot_1", InputConstants.KEY_R, CATEGORY), KeyMappingContext.IN_GAME);
 		KEYS[1] = KeyMappingHelper.registerKeyMapping(
-				new KeyMapping("key.quickbelt.slot_2", InputConstants.KEY_V, CATEGORY));
+				new KeyMapping("key.quickbelt.slot_2", InputConstants.KEY_V, CATEGORY), KeyMappingContext.IN_GAME);
 
 		ClientTickEvents.END_CLIENT_TICK.register(QuickBeltClient::tick);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, QuickBelt.id("belt"), BeltHud::extract);
@@ -68,6 +71,7 @@ public class QuickBeltClient implements ClientModInitializer {
 		LocalPlayer player = minecraft.player;
 		if (player == null) {
 			repeatDelay = 0;
+			Arrays.fill(wasDown, false);
 			return;
 		}
 
@@ -77,7 +81,11 @@ public class QuickBeltClient implements ClientModInitializer {
 		}
 
 		for (int i = 0; i < KEYS.length; i++) {
+			boolean freshPress = false;
 			while (KEYS[i].consumeClick()) {
+				freshPress |= !wasDown[i];
+			}
+			if (freshPress) {
 				tryUse(minecraft, player, i);
 			}
 		}
@@ -90,6 +98,9 @@ public class QuickBeltClient implements ClientModInitializer {
 					break;
 				}
 			}
+		}
+		for (int i = 0; i < KEYS.length; i++) {
+			wasDown[i] = KEYS[i].isDown();
 		}
 	}
 
